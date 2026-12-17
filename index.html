@@ -86,6 +86,9 @@
   .cta:hover{transform:translateY(-1px);box-shadow:0 5px 0 var(--butter-deep)}
   .cta:active{transform:translateY(3px);box-shadow:0 1px 0 var(--butter-deep)}
   .cta svg{width:20px;height:20px}
+  .cta-row{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center}
+  .cta.ghost{background:var(--card);box-shadow:0 4px 0 var(--line);border:1px solid var(--line)}
+  .cta.ghost:hover{box-shadow:0 5px 0 var(--line)}
   .facts{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.5rem 0 0;padding:0;list-style:none}
   .facts li{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:.3rem .85rem;font-size:.92rem}
   .hero-art{border-radius:24px;overflow:hidden;box-shadow:0 18px 40px -18px #5a4a2a66;border:4px solid #fff}
@@ -126,10 +129,13 @@
       <div class="brand"><img src="img/icon-192.png" alt="" width="56" height="56"><span>Tin Compass Studio</span></div>
       <h1>Moove Out: <em>Cow Escape</em> Puzzle</h1>
       <p class="lede">Tap the cows home in 168 calm escape puzzles. Tap a cow and she runs the way she faces. Clear the herd in the right order and walk them home before the snow.</p>
-      <a class="cta" href="https://play.google.com/store/apps/details?id=com.tincompass.mooveout" rel="noopener">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 3.5v17l14-8.5z"/></svg>
-        Get it on Google Play
-      </a>
+      <div class="cta-row">
+        <a class="cta" href="https://play.google.com/store/apps/details?id=com.tincompass.mooveout" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 3.5v17l14-8.5z"/></svg>
+          Get it on Google Play
+        </a>
+        <a class="cta ghost" href="play/">Play the demo in your browser</a>
+      </div>
       <ul class="facts">
         <li>168 levels</li><li>Plays offline</li><li>No timers</li><li>No lives</li><li>Free</li>
       </ul>
@@ -188,6 +194,7 @@
     <details><summary>Is it free?</summary><p>Yes. It's free to play with ads between pastures. Optional clover packs and Remove ads are in the shop; nothing is needed to finish the game.</p></details>
     <details><summary>Are there timers or lives?</summary><p>No. There are no timers, lives, energy or streaks to lose. Take as long as you like on every pasture.</p></details>
     <details><summary>Which devices can play it?</summary><p>Android phones and tablets. Get it on <a href="https://play.google.com/store/apps/details?id=com.tincompass.mooveout" rel="noopener">Google Play</a>.</p></details>
+    <details><summary>Can I try it before installing?</summary><p>Yes. <a href="play/">The browser demo</a> has the first 24 pastures, with sound and saved progress, in any recent Chrome, Firefox, Edge or Safari, on a phone or a computer.</p></details>
   </div>
 </section>
 

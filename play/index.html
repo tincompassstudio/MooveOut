@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <title>Moove Out: free browser demo</title>
+  <meta name="description" content="Play the first 24 pastures of Moove Out, a one-tap cow puzzle, right in your browser. The full game is free on Google Play.">
+  <meta name="theme-color" content="#24401D">
+  <meta property="og:title" content="Moove Out: play the demo in your browser">
+  <meta property="og:description" content="Tap the cows home before you run out of taps. 24 pastures, no download.">
+  <meta property="og:image" content="https://tincompassstudio.github.io/MooveOut/play/icon-192.png">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <style>
+    html, body { margin: 0; height: 100%; background: #24401D; overflow: hidden; overscroll-behavior: none; }
+    body { display: flex; justify-content: center; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+    /* A phone-shaped column on wide screens; the whole window on a phone. */
+    #game { position: relative; width: 100%; max-width: 480px; height: 100%; touch-action: none; -webkit-user-select: none; user-select: none; }
+    @media (min-width: 700px) { #game { box-shadow: 0 0 60px rgba(0,0,0,.35); } }
+    #loader { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px;
+              background: #24401D; color: #FFF7E6; z-index: 10; transition: opacity .4s ease; }
+    #loader img { width: 112px; height: 112px; border-radius: 26px; box-shadow: 0 8px 24px rgba(0,0,0,.3); animation: bob 1.4s ease-in-out infinite; }
+    #loader p { margin: 0; font-size: 17px; font-weight: 600; opacity: .9; }
+    #loader small { opacity: .7; font-size: 13px; max-width: 280px; text-align: center; line-height: 1.4; }
+    #loader a { color: #F7C646; }
+    @keyframes bob { 50% { transform: translateY(-6px); } }
+    @media (prefers-reduced-motion: reduce) { #loader img { animation: none; } }
+  </style>
+</head>
+<body>
+  <div id="game"></div>
+  <div id="loader">
+    <img src="icon-192.png" alt="">
+    <p id="loader-text">Rounding up the herd…</p>
+    <small id="loader-note">Sound starts after your first tap.</small>
+  </div>
+  <script>
+    window.mooLoaded = () => {
+      const l = document.getElementById('loader');
+      l.style.opacity = '0';
+      setTimeout(() => l.remove(), 450);
+    };
+    // Kotlin/Wasm needs WasmGC: Chrome/Edge 119+, Firefox 120+, Safari 18.2+.
+    const wasmGc = (() => { try { return WebAssembly.validate(new Uint8Array([0,97,115,109,1,0,0,0,1,5,1,95,1,120,0])); } catch (e) { return false; } })();
+    if (!wasmGc) {
+      document.getElementById('loader-text').textContent = 'This browser is a little too old for the demo.';
+      document.getElementById('loader-note').innerHTML = 'Try the latest Chrome, Firefox or Safari, or <a href="https://play.google.com/store/apps/details?id=com.tincompass.mooveout&utm_source=web-demo">get Moove Out free on Google Play</a>.';
+    }
+  </script>
+  <script src="audio.js"></script>
+  <script src="mooveout.js"></script>
+</body>
+</html>
